@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nishuu Babyy! ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe6ea;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            color: #4a0e1e;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 135, 0.2);
+            margin: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+
+        p.note {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #592e39;
+        }
+
+        /* Gallery Styles */
+        .gallery-container, .finale-container {
+            display: none;
+        }
+
+        .image-wrapper {
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            object-fit: contain;
+        }
+
+        .photo-note {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #c9184a;
+            margin-bottom: 25px;
+            min-height: 60px;
+            padding: 0 15px;
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover {
+            background: #c9184a;
+            transform: scale(1.05);
+        }
+
+        /* Cake CSS */
+        .cake {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            margin: 40px auto;
+        }
+        .layer {
+            position: absolute;
+            background: #ffb3c6;
+            border-radius: 10px;
+            border: 3px solid #ff4d6d;
+        }
+        .layer-bottom { width: 200px; height: 60px; bottom: 0; left: 0; }
+        .layer-middle { width: 160px; height: 50px; bottom: 60px; left: 20px; }
+        .layer-top { width: 120px; height: 40px; bottom: 110px; left: 40px; }
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 30px;
+            background: #fff;
+            border: 2px solid #ff4d6d;
+            bottom: 150px;
+            left: 95px;
+            border-radius: 5px;
+        }
+        .flame {
+            position: absolute;
+            width: 14px;
+            height: 20px;
+            background: #ffca3a;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            bottom: 185px;
+            left: 93px;
+            animation: flicker 1s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+        .cut-mark {
+            display: none;
+            position: absolute;
+            width: 4px;
+            height: 150px;
+            background: #fff;
+            bottom: 0;
+            left: 98px;
+            z-index: 5;
+        }
+
+        /* Confetti Elements */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #ffca3a;
+            z-index: 1000;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        #final-message {
+            display: none;
+            font-size: 1.5em;
+            color: #c9184a;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Section -->
+    <div class="container" id="intro-section">
+        <h1>Happy Birthday,<br>Nishuu Babyy! 🎉</h1>
+        <p class="note">
+            You bring so much light, color, and joy into my life. Every single moment with you is a treasure, and today is all about celebrating the incredible, beautiful person you are. I wanted to do something special to show you how much you mean to me, so I put together a little journey of some of my favorite photos of you. I hope it makes you smile as much as you make me smile every single day. Have the happiest of birthdays, my love! ❤️
+        </p>
+        <button onclick="startGallery()">See Your Gallery ✨</button>
+    </div>
+
+    <!-- Photo Gallery Section -->
+    <div class="container gallery-container" id="gallery-section">
+        <div class="image-wrapper">
+            <img id="current-photo" src="" alt="A special memory">
+        </div>
+        <p class="photo-note" id="current-note"></p>
+        <button id="next-btn" onclick="nextPhoto()">Next Photo ❤️</button>
+    </div>
+
+    <!-- Finale / Cake Section -->
+    <div class="container finale-container" id="finale-section">
+        <h1>Time for Cake! 🎂</h1>
+        <p class="note" id="cake-instruction">Make a wish, Nishuu!</p>
+        
+        <div class="cake">
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-top"></div>
+            <div class="candle"></div>
+            <div class="flame" id="flame"></div>
+            <div class="cut-mark" id="cut-mark"></div>
+        </div>
+
+        <button id="cut-btn" onclick="cutCake()">Cut the Cake! 🔪</button>
+        <div id="final-message">
+            Happy Birthday Nishuu Babyy!! <br> I love you so much! ❤️
+        </div>
+    </div>
+
+    <script>
+        const memories = [
+            { image: "WhatsApp Image 2026-06-21 at 10.37.02 PM (1)_2.jpeg", note: "You look absolutely gorgeous here in this pink floral outfit. Always lost in your own beautiful world." },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.02 PM (2)_2.jpeg", note: "That sweet smile... You always know exactly how to make my heart skip a beat." },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.02 PM_2.jpeg", note: "A beautiful stroll on a beautiful day. You outshine everything around you!" },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.03 PM (1)_2.jpeg", note: "Your smile while lying down here is just the cutest thing ever." },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.03 PM (2)_2.jpeg", note: "Looking stunning in yellow! I love how your hair falls perfectly here." },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.03 PM (3)_2.jpeg", note: "A cute mirror selfie in that lovely red and white dress. You always have the best aesthetic!" },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.03 PM_2.jpeg", note: "So elegant and effortless. I could get lost looking at you forever." },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.04 PM (1)_2.jpeg", note: "Another cozy, adorable moment. You look so peaceful and happy." },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.04 PM (2)_2.jpeg", note: "Those beautiful eyes looking right at me. Your natural beauty always amazes me." },
+            { image: "WhatsApp Image 2026-06-21 at 10.37.04 PM_2.jpeg", note: "Rocking this gorgeous pink outfit with the cutest pose! You look like absolute royalty here." }
+        ];
+
+        let currentIndex = 0;
+
+        function startGallery() {
+            document.getElementById('intro-section').style.display = 'none';
+            document.getElementById('gallery-section').style.display = 'block';
+            updateGallery();
+        }
+
+        function updateGallery() {
+            const photoEl = document.getElementById('current-photo');
+            const noteEl = document.getElementById('current-note');
+            const btnEl = document.getElementById('next-btn');
+
+            photoEl.src = memories[currentIndex].image;
+            noteEl.innerText = memories[currentIndex].note;
+
+            if (currentIndex === memories.length - 1) {
+                btnEl.innerText = "Bring out the Cake! 🎂";
+            } else {
+                btnEl.innerText = "Next Photo ❤️";
+            }
+        }
+
+        function nextPhoto() {
+            if (currentIndex < memories.length - 1) {
+                currentIndex++;
+                updateGallery();
+            } else {
+                // Move to cake section
+                document.getElementById('gallery-section').style.display = 'none';
+                document.getElementById('finale-section').style.display = 'block';
+            }
+        }
+
+        function cutCake() {
+            // Blow out candle and cut cake
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('cut-mark').style.display = 'block';
+            
+            // Hide button and show final message
+            document.getElementById('cut-btn').style.display = 'none';
+            document.getElementById('cake-instruction').style.display = 'none';
+            document.getElementById('final-message').style.display = 'block';
+
+            // Trigger Confetti
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff4d6d', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
+            for (let i = 0; i < 100; i++) {
+                let confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.top = '-10px';
+                document.body.appendChild(confetti);
+                
+                // Clean up confetti elements after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
